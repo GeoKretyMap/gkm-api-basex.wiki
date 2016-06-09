@@ -1,5 +1,10 @@
 # Some admin commands
 
+## List failed
+```
+xquery doc('pending-geokrety')/gkxml/errors
+```
+
 ## Integrity checks
 
 ### No missing
