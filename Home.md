@@ -3,7 +3,15 @@
 ## List failed
 ```
 xquery doc('pending-geokrety')/gkxml/errors
+xquery count(doc('pending-geokrety')/gkxml/errors)
 ```
+
+## Show sync queue
+```
+xquery doc('pending-geokrety')/gkxml/geokrety
+xquery count(doc('pending-geokrety')/gkxml/geokrety)
+```
+
 
 ## Integrity checks
 
