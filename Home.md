@@ -9,7 +9,7 @@ xquery count(doc('pending-geokrety')/gkxml/errors/geokret)
 ## Show sync queue
 ```
 xquery doc('pending-geokrety')/gkxml/geokrety
-xquery count(doc('pending-geokrety')/gkxml/geokrety)
+xquery count(doc('pending-geokrety')/gkxml/geokrety/geokret)
 ```
 
 
