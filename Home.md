@@ -38,10 +38,10 @@ xquery for $i in doc('pending-geokrety')/gkxml/errors/geokret return (insert nod
 ```
 xquery let $db := doc('geokrety-details')/gkxml/geokrety/geokret return for $a in doc('geokrety')/gkxml/geokrety/geokret return replace value of node $a/@missing with $db[@id=$a/@id]/missing/string()
 ```
-```
 
 ### Reprocess ALL
 ```
 xquery for $i in doc('geokrety')/gkxml/geokrety/geokret return insert node $i as last into doc('pending-geokrety')/gkxml/geokrety
+xquery delete node //geokret/@date
 ```
 
