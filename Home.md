@@ -42,6 +42,6 @@ xquery let $db := doc('geokrety-details')/gkxml/geokrety/geokret return for $a i
 ### Reprocess ALL
 ```
 xquery for $i in doc('geokrety')/gkxml/geokrety/geokret return insert node $i as last into doc('pending-geokrety')/gkxml/geokrety
-xquery delete node //geokret/@date
+xquery delete node doc('pending-geokrety')//geokret/@date
 ```
 
