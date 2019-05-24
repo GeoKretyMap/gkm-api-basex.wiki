@@ -44,4 +44,7 @@ xquery let $db := doc('geokrety-details.xml')/gkxml/geokrety/geokret return for 
 xquery for $i in doc('geokrety.xml')/gkxml/geokrety/geokret return insert node $i as last into doc('pending-geokrety.xml')/gkxml/geokrety
 xquery delete node doc('pending-geokrety.xml')//geokret/@date
 ```
-
+or
+```
+for i in $(seq 73679 -1 1); do curl -s "https://geokrety.org/konkret.php?id=$i" >dev>null; curl https://api.geokrety.org/gk/$i/dirty ; echo; sleep 0.1; done
+```
