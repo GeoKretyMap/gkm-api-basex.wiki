@@ -2,14 +2,14 @@
 
 ## List failed
 ```
-xquery doc('pending-geokrety')/gkxml/errors
-xquery count(doc('pending-geokrety')/gkxml/errors/geokret)
+xquery doc('pending-geokrety.xml')/gkxml/errors
+xquery count(doc('pending-geokrety.xml')/gkxml/errors/geokret)
 ```
 
 ## Show sync queue
 ```
-xquery doc('pending-geokrety')/gkxml/geokrety
-xquery count(doc('pending-geokrety')/gkxml/geokrety/geokret)
+xquery doc('pending-geokrety.xml')/gkxml/geokrety
+xquery count(doc('pending-geokrety.xml')/gkxml/geokrety/geokret)
 ```
 
 
@@ -17,31 +17,31 @@ xquery count(doc('pending-geokrety')/gkxml/geokrety/geokret)
 
 ### No missing
 ```
-xquery doc('geokrety')//geokret[@missing=""]
-xquery count(doc('geokrety')//geokret[@missing=""])
+xquery doc('geokrety.xml')//geokret[@missing=""]
+xquery count(doc('geokrety.xml')//geokret[@missing=""])
 ```
 
 ### No ownername
 ```
-xquery doc('geokrety')//geokret[not(@ownername)]
-xquery count(doc('geokrety')//geokret[not(@ownername)])
+xquery doc('geokrety.xml')//geokret[not(@ownername)]
+xquery count(doc('geokrety.xml')//geokret[not(@ownername)])
 ```
 
 ## Repairs
 
 ### Reprocess errors
 ```
-xquery for $i in doc('pending-geokrety')/gkxml/errors/geokret return (insert node $i as last into doc('pending-geokrety')/gkxml/geokrety, delete node $i)
+xquery for $i in doc('pending-geokrety.xml')/gkxml/errors/geokret return (insert node $i as last into doc('pending-geokrety.xml')/gkxml/geokrety, delete node $i)
 ```
 
 ### Force missing in geokrety from geokrety-details
 ```
-xquery let $db := doc('geokrety-details')/gkxml/geokrety/geokret return for $a in doc('geokrety')/gkxml/geokrety/geokret return replace value of node $a/@missing with $db[@id=$a/@id]/missing/string()
+xquery let $db := doc('geokrety-details.xml')/gkxml/geokrety/geokret return for $a in doc('geokrety.xml')/gkxml/geokrety/geokret return replace value of node $a/@missing with $db[@id=$a/@id]/missing/string()
 ```
 
 ### Reprocess ALL
 ```
-xquery for $i in doc('geokrety')/gkxml/geokrety/geokret return insert node $i as last into doc('pending-geokrety')/gkxml/geokrety
-xquery delete node doc('pending-geokrety')//geokret/@date
+xquery for $i in doc('geokrety.xml')/gkxml/geokrety/geokret return insert node $i as last into doc('pending-geokrety.xml')/gkxml/geokrety
+xquery delete node doc('pending-geokrety.xml')//geokret/@date
 ```
 
