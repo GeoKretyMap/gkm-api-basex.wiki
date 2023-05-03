@@ -40,11 +40,15 @@ xquery let $db := doc('geokrety-details.xml')/gkxml/geokrety/geokret return for 
 ```
 
 ### Reprocess ALL
+
+```
+for i in $(seq 10000 -1 1); do curl https://api.geokrety.org/gk/$i/dirty ; echo; sleep 0.001; done
+```
+
+Note: Legacy command (kept here for reference)
+
+This method doesn't work as the current xquery code will only update the missing, date, etc, but doesn't touch or compute the state, position logic. They come from `export2.php`.
 ```
 xquery for $i in doc('geokrety.xml')/gkxml/geokrety/geokret return insert node $i as last into doc('pending-geokrety.xml')/gkxml/geokrety
 xquery delete node doc('pending-geokrety.xml')//geokret/@date
-```
-or
-```
-for i in $(seq 73679 -1 1); do curl -s "https://geokrety.org/konkret.php?id=$i" >dev>null; curl https://api.geokrety.org/gk/$i/dirty ; echo; sleep 0.1; done
 ```
